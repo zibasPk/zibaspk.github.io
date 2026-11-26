@@ -1,0 +1,5 @@
+title: My Blog
+description: Notes on whatever I'm working on
+theme: minima
+author: Your Name
+# baseurl: "/repo-name"   # only if the repo is NOT username.github.io
