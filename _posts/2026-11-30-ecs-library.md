@@ -15,7 +15,7 @@ Source: [zibasPk/Entity-Component-System-UE5](https://github.com/zibasPk/Entity-
 
 ## Where is this actually used?
 I first heard about ECS's around Hytale's release in January. Looking further into it, I found that several games I already knew (notably Minecraft BE and Overwatch) use ECS architectures to scale cleanly across everything from high-end PCs to low-spec hardware. A great example I played recently is [Diplomacy is Not an Option](https://store.steampowered.com/app/1272320/Diplomacy_is_Not_an_Option/), a real-time strategy city-builder built with DOTS, Unity's ECS stack. Watching it handle pathfinding and gameplay logic for thousands of simultaneous units without choking made the practical payoff of it's data-oriented design obvious.
-![Screenshot of Diplomacy is not an option gameplay taken from its steam page](/assets/images/diplomacy-is-not-an-option.png)
+![Gif of Diplomacy is not an option gameplay taken from its steam page](/assets/images/diplomacy-is-not-an-option.gif)
 
 ## Why an ECS?
 We can identify three main reason to choose an ECS over a traditional OOP architecture
@@ -96,8 +96,8 @@ On top of that, update() usually touches only a few fields, yet every miss pulls
 Modern CPUs are incredibly fast at sequential access but terrible at random access. A cache miss to RAM costs roughly 100–300 CPU cycles. Since each step depends on the previous load, the CPU can't do much useful work in the meantime; it mostly sits waiting for data.
 
 
-### How ECS fixes it
-In an ECS, an entity is just an ID. Data lives in tightly packed component arrays, and a system is a plain loop over exactly the components it needs.
+#### How ECS fixes it
+In an ECS instead of scattering each entity's state across the heap, we pack components of the same type together in contiguous arrays. A system then walks only the arrays it needs, front to back: memory is read sequentially, the hardware prefetcher can stay ahead of the loop, and most bytes pulled into the cache is one the system actually uses.
 
 ![Diagram showing how entities are distributed across the heap](/assets/images/ecs-table-diagram.svg)
 
