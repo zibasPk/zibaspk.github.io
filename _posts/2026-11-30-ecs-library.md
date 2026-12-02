@@ -97,11 +97,10 @@ Modern CPUs are incredibly fast at sequential access but terrible at random acce
 
 
 #### How ECS fixes it
-In an ECS instead of scattering each entity's state across the heap, we pack components of the same type together in contiguous arrays. A system then walks only the arrays it needs, front to back: memory is read sequentially, the hardware prefetcher can stay ahead of the loop, and most bytes pulled into the cache is one the system actually uses.
+In our ECS instead of scattering each entity's state across the heap, we pack components of the same type together in contiguous arrays. A system then walks only the arrays it needs, front to back: memory is read sequentially, the hardware prefetcher can stay ahead of the loop, and most bytes pulled into the cache is one the system actually uses.
 
 ![Diagram showing how entities are distributed across the heap](/assets/images/ecs-table-diagram.svg)
 
-
-## What it looks like
+## My Implementation
 
 ## Unreal Engine 5 integration
