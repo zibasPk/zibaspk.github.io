@@ -6,8 +6,7 @@ permalink: /ecs/
 categories: [Programming, C++]
 tags: [ecs, cpp, unreal-engine, game-dev]
 image:
-  path: /assets/images/diplomacy-is-not-an-option.png
-  alt: Diplomacy Is Not an Option gameplay
+  path: /assets/images/ecs-banner.png
 ---
 
 While talking with a friend in the game industry, I asked what to learn next to build practical modern C++ skills for games. He suggested I implement an Entity Component System (ECS) as a standalone C++ library, something he had been meaning to explore himself, and walk him through the details afterward. I ended up building the library and wiring it into an Unreal Engine integration as well. In this post, I'll walk through what I learned along the way and the details of the implementation.
