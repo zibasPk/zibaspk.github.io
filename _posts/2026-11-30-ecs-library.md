@@ -45,7 +45,7 @@ class Archer    : public ???; // moves AND shoots
 
 ECS avoids this by replacing the *is a* relationship with a *has a* relationship: an object is defined by the set of behaviors it has, not by where it sits in a hierarchy. To do that, it splits the world into two kinds of concepts: **Entities** and **Components**.
 
-**Components** represent behaviors, but they only hold data. Each one is a plain data structure whose attributes store a piece of state, such as a position, a health value, or an attack range. They contain no business logic.
+**Components** represent behaviors, but in our case they only hold data. Each one is a plain data structure whose attributes store a piece of state, such as a position, a health value, or an attack range. They contain no logic.
 
 **Entities** are every distinguishable, uniquely identifiable element in the game: units, buildings, projectiles, and so on. An entity holds just one attribute, its unique key, and acts as a container that components get attached to.
 
@@ -63,17 +63,17 @@ Adding a flying archer doesn't mean finding a new spot in a class tree. You atta
 Also, we could even add or remove components at runtime, letting entities adopt or lose behavior while they evolve.
 
 ### 2. Separation of concerns
-So far our architecture is relatively useless, it can store data, but we don't have a place where to put our application or game logic that manipulates these data.
+So far our architecture is relatively useless, it can store data, but we don't have a place where to put our game logic that manipulates this data.
 That's where the System comes in play the 'S' in ECS.
 
 Systems represent specific subsystems of our program that operate on components and alter their state.
-By splitting up the behavior logic into two parts, data (Components) and implementation (Systems), the ECS achieves a very strong separation of concerns. In the most basic setup, one system is assigned to each component type,  but scenarios where a single system can manipulate components of different types are also possible (e.g. a Movement System that changes a Position Component based on it's Velocity Component)
+By splitting up the behavior logic into two parts, data (Components) and implementation (Systems), the ECS achieves a very strong separation of concerns. In the most basic setup, one system is assigned to each component type, but scenarios where a single system can manipulate components of different types are also possible (e.g. a Movement System that changes a Position Component based on it's Velocity Component).
 
 ![UML style diagram of an example ECS](/assets/images/ECS-systems-diagram.svg)
 
 
 ### 3.  Better Performance Through data locality 
-Problems go deeper than code organization, consider how a traditional game loop works
+Problems go deeper than code organization, consider how a typical game loop works:
 
 ```cpp
 void gameLoop(std::vector<Entity*>& entities) {
@@ -92,13 +92,14 @@ Every iteration involves:
 
 On top of that, update() usually touches only a few fields, yet every miss pulls in a whole 64-byte cache line, so most of the memory bandwidth is wasted.
 
-Modern CPUs are incredibly fast at sequential access but terrible at random access. A cache miss to RAM costs roughly 100–300 CPU cycles. Since each step depends on the previous load, the CPU can't do much useful work in the meantime; it mostly sits waiting for data.
+Modern CPUs are incredibly fast at sequential access but terrible at random access. A cache miss to RAM costs roughly 100–300 CPU cycles. Since each step depends on the previous load, the CPU can't do much useful work in the meantime; it mostly sits waiting for the data.
 
 
 #### How ECS fixes it
-In our ECS instead of scattering each entity's state across the heap, we pack components of the same type together in contiguous arrays. A system then walks only the arrays it needs, front to back: memory is read sequentially, the hardware prefetcher can stay ahead of the loop, and most bytes pulled into the cache is one the system actually uses.
+In my ECS instead of scattering each entity's state across the heap, components of the same type are packed together in contiguous arrays. The advantages of this are self evident in a simulation/game where multiple entities share the same behaviour.
+A system walks only the arrays of components it needs: memory is read sequentially, the hardware prefetcher can stay ahead of the loop, and most of the bytes pulled into the cache are actually used. 
 
-![Diagram showing how entities are distributed across the heap](/assets/images/ecs-table-diagram.svg)
+![Diagram showing how components are stored in memory](/assets/images/ecs-table-diagram.svg)
 
 ## My Implementation
 
