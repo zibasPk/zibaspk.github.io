@@ -15,7 +15,7 @@ Source: [zibasPk/Entity-Component-System-UE5](https://github.com/zibasPk/Entity-
 ## Where is this actually used?
 I first heard about ECS's around Hytale's release in January. Looking further into it, I found that several games I already knew (notably Minecraft BE and Overwatch) use ECS architectures to scale cleanly across everything from high-end PCs to low-spec hardware. A great example I played recently is [Diplomacy is Not an Option](https://store.steampowered.com/app/1272320/Diplomacy_is_Not_an_Option/), a real-time strategy city-builder built with DOTS, Unity's ECS stack. Watching it handle pathfinding and gameplay logic for thousands of simultaneous units without choking made the practical payoff of it's data-oriented design obvious.
 
-<div style="width: 70%; margin: 1rem auto;">
+<div style="width: 100%; margin: 1rem auto;">
   <img src="../assets/images/diplomacy-is-not-an-option.gif" alt="Gif of Diplomacy is not an option gameplay taken from its steam page" style="display: block; width: 100%; height: auto;">
 </div>
 
@@ -72,7 +72,7 @@ That's where the System comes in play the 'S' in ECS.
 Systems represent specific subsystems of our program that operate on components and alter their state.
 By splitting up the behavior logic into two parts, data (Components) and implementation (Systems), the ECS achieves a very strong separation of concerns. In the most basic setup, one system is assigned to each component type, but scenarios where a single system can manipulate components of different types are also possible (e.g. a Movement System that changes a Position Component based on it's Velocity Component).
 
-<div style="width: 70%; margin: 1rem auto;">
+<div style="width: 100%; margin: 1rem auto;">
   <img src="../assets/images/ECS-systems-diagram.svg" alt="UML style diagram of an example ECS" style="display: block; width: 100%; height: auto;">
 </div>
 
