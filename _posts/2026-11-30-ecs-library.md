@@ -15,7 +15,7 @@ Source: [zibasPk/Entity-Component-System-UE5](https://github.com/zibasPk/Entity-
 ## Where is this actually used?
 I first heard about ECS's around Hytale's release in January. Looking further into it, I found that several games I already knew (notably Minecraft BE and Overwatch) use ECS architectures to scale cleanly across everything from high-end PCs to low-spec hardware. A great example I played recently is [Diplomacy is Not an Option](https://store.steampowered.com/app/1272320/Diplomacy_is_Not_an_Option/), a real-time strategy city-builder built with DOTS, Unity's ECS stack. Watching it handle pathfinding and gameplay logic for thousands of simultaneous units without choking made the practical payoff of it's data-oriented design obvious.
 
-<div style="width: 100%; margin: 1rem auto;">
+<div style="width: 70%; margin: 1rem auto;">
   <img src="../assets/images/diplomacy-is-not-an-option.gif" alt="Gif of Diplomacy is not an option gameplay taken from its steam page" style="display: block; width: 100%; height: auto;">
 </div>
 
@@ -72,7 +72,7 @@ That's where the System comes in play the 'S' in ECS.
 Systems represent specific subsystems of our program that operate on components and alter their state.
 By splitting up the behavior logic into two parts, data (Components) and implementation (Systems), the ECS achieves a very strong separation of concerns. In the most basic setup, one system is assigned to each component type, but scenarios where a single system can manipulate components of different types are also possible (e.g. a Movement System that changes a Position Component based on it's Velocity Component).
 
-<div style="width: 100%; margin: 1rem auto;">
+<div style="width: 70%; margin: 1rem auto;">
   <img src="../assets/images/ECS-systems-diagram.svg" alt="UML style diagram of an example ECS" style="display: block; width: 100%; height: auto;">
 </div>
 
@@ -327,4 +327,30 @@ For views, the tests check intersections and pools populated in different orders
 There's still room to improve the library. Besides deferred structural changes, I'd like to add views over a const registry and make entity capacity configurable. I also haven't added benchmarks yet, so the performance discussion above explains the motivation for the design rather than measured results from this implementation.
 
 ## Unreal Engine 5 integration
-Currently WIP
+
+I packaged the library as a plugin to test and benchmark it in Unreal Engine 5. The `ECSRuntime` module keeps Unreal-specific code separate from the ECS core.
+
+<div style="width: 100%; margin: 1rem auto;">
+  <img src="../assets/images/uplugin-architecture.svg" alt="The game project depends on ECSRuntime, which depends on the ECS core." style="display: block; width: 100%; height: auto;">
+</div>
+
+Dependencies flow from left to right. The core knows nothing about actors, worlds, rendering, or garbage collection, so it could also work in other versions of Unreal or in another engine.
+
+I can build the same C++ core with CMake as a standalone library or with UnrealBuildTool as part of the plugin.
+
+To use the plugin in a new Unreal project, I add the ECS repository as a Git submodule under `Plugins/ECS`.
+
+```text
+MyGame/
+├── Content/
+├── Source/
+├── Plugins/
+│   └── ECS/          ← Git submodule
+│       ├── ECS.uplugin
+│       └── Source/
+└── MyGame.uproject
+```
+
+
+
+
