@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { destinations } from '../site';
+---
+<Layout title="Explore">
+  <section id="world" aria-label="Explore the village">
+    <div id="game"></div>
+    {destinations.map(({href,title,x}) =>
+      <a class="marker" style={{left:x*100+'%'}} href={href}>{title}</a>
+    )}
+  </section>
+  <footer>
+    <span><kbd>←</kbd><kbd>→</kbd> Move</span>
+    <span><kbd>Space</kbd> Jump</span>
+    <span><kbd>E</kbd> Enter</span>
+    <span class="touch">Tap to move or select a building</span>
+    <button id="sound" aria-label="Sound effects" aria-pressed="false">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor">
+        <path d="M1 8h4l6-5v16l-6-5H1z"/>
+        <path class="off" d="m15 9 5 5m0-5-5 5" stroke="currentColor" stroke-width="2"/>
+        <path class="on" d="M14 7q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+    </button>
+  </footer>
+</Layout>
+<script>
+  import '../game/play';
+</script>
+<style>
+  #world { flex:1; position:relative; background:linear-gradient(#725694,#ffa379); overflow:hidden; touch-action:manipulation }
+  #game { position:absolute; inset:0; cursor:pointer }
+  #game :global(canvas) { width:100%!important; height:100%!important; image-rendering:pixelated }
+  .marker { position:absolute; bottom:var(--label,58%); transform:translateX(-50%); font:clamp(10px,1vw,16px) var(--pixel); color:#fff6dd; background:#211b35; padding:1em 1.15em; border:3px solid #ffe2aa; box-shadow:0 0 0 3px #211b35,0 6px #211b3580; text-decoration:none }
+  .marker:after { content:''; position:absolute; left:50%; top:calc(100% + 13px); background:#ffe2aa; width:18px; height:12px; transform:translateX(-50%); clip-path:polygon(0 0,100% 0,100% 33%,80% 33%,80% 66%,60% 66%,60% 100%,40% 100%,40% 66%,20% 66%,20% 33%,0 33%) }
+  .marker:hover,.marker:focus-visible,.near { background:#ffbe69; color:#211b35; border-color:#fff1b7 }
+  footer,span,button { display:flex; align-items:center }
+  footer { justify-content:center; gap:4vw; height:76px; position:relative; border-top:2px solid #392e4e; color:#dfd7ec }
+  span { gap:6px; font-size:15px }
+  kbd,button { color:#fff3df; background:#322b48; border:1px solid #695b80; border-bottom-width:3px; border-radius:5px; padding:4px 9px; font:bold 15px monospace }
+  kbd:last-child { margin-right:4px }
+  button { position:absolute; right:5%; padding:7px; cursor:pointer }
+  button:hover { color:#ffb365 }
+  .touch,[aria-pressed=false] .on,[aria-pressed=true] .off { display:none }
+  @media(max-width:650px),(pointer:coarse){
+    footer { justify-content:flex-start; padding-left:5%; height:60px }
+    span { display:none }
+    .touch { display:flex; font-size:14px }
+    .marker { padding:10px 7px; font-size:clamp(8px,2.4vw,12px) }
+  }
+  @media(max-height:500px){ footer { height:44px } .marker { font-size:8px; padding:5px } button { padding:3px } }
+</style>

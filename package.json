@@ -1,0 +1,24 @@
+{
+  "dependencies": {
+    "@fontsource/press-start-2p": "^6.0.1",
+    "@fontsource/space-grotesk": "^6.0.2",
+    "astro": "^6.4.8",
+    "phaser": "^3.90.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node smoke.mjs",
+    "check": "astro check"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.4",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.15.4"
+  }
+}

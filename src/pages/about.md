@@ -1,8 +1,9 @@
 ---
-# the default layout is 'page'
-icon: fas fa-info-circle
-order: 4
+layout: ../layouts/Layout.astro
+title: About
 ---
+
+# About
 
 Hi, I'm zibasPk. I write here about the things I build, mostly game development, C++ and engine programming.
 

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: ECS Library
 date: 2026-11-30
 permalink: /ecs/
@@ -16,7 +15,7 @@ Source: [zibasPk/Entity-Component-System-UE5](https://github.com/zibasPk/Entity-
 I first heard about ECS's around Hytale's release in January. Looking further into it, I found that several games I already knew (notably Minecraft BE and Overwatch) use ECS architectures to scale cleanly across everything from high-end PCs to low-spec hardware. A great example I played recently is [Diplomacy is Not an Option](https://store.steampowered.com/app/1272320/Diplomacy_is_Not_an_Option/), a real-time strategy city-builder built with DOTS, Unity's ECS stack. Watching it handle pathfinding and gameplay logic for thousands of simultaneous units without choking made the practical payoff of it's data-oriented design obvious.
 
 <div style="width: 70%; margin: 1rem auto;">
-  <img src="../assets/images/diplomacy-is-not-an-option.gif" alt="Gif of Diplomacy is not an option gameplay taken from its steam page" style="display: block; width: 100%; height: auto;">
+  <img src="/assets/images/diplomacy-is-not-an-option.gif" alt="Gif of Diplomacy is not an option gameplay taken from its steam page" style="display: block; width: 100%; height: auto;">
 </div>
 
 ## Why an ECS?
@@ -73,7 +72,7 @@ Systems represent specific subsystems of our program that operate on components 
 By splitting up the behavior logic into two parts, data (Components) and implementation (Systems), the ECS achieves a very strong separation of concerns. In the most basic setup, one system is assigned to each component type, but scenarios where a single system can manipulate components of different types are also possible (e.g. a Movement System that changes a Position Component based on it's Velocity Component).
 
 <div style="width: 70%; margin: 1rem auto;">
-  <img src="../assets/images/ECS-systems-diagram.svg" alt="UML style diagram of an example ECS" style="display: block; width: 100%; height: auto;">
+  <img src="/assets/images/ECS-systems-diagram.svg" alt="UML style diagram of an example ECS" style="display: block; width: 100%; height: auto;">
 </div>
 
 
@@ -90,7 +89,7 @@ void gameLoop(std::vector<Entity*>& entities) {
 What's happening in memory? Each `Entity*` points to a different location on the heap, so each iteration of the loop is essentially a random memory access.
 
 <div style="width: 100%; margin: 1rem auto;">
-  <img src="../assets/images/vector-heap-diagram.svg" alt="Diagram showing how entities are distributed across the heap" style="display: block; width: 100%; height: auto;">
+  <img src="/assets/images/vector-heap-diagram.svg" alt="Diagram showing how entities are distributed across the heap" style="display: block; width: 100%; height: auto;">
 </div>
 
 Every iteration involves:
@@ -107,7 +106,7 @@ In my ECS instead of scattering each entity's state across the heap, components 
 A system walks only the arrays of components it needs: memory is read sequentially, the hardware prefetcher can stay ahead of the loop, and most of the bytes pulled into the cache are actually used. 
 
 <div style="width: 90%; margin: 1rem auto;">
-  <img src="../assets/images/ecs-table-diagram.svg" alt="Diagram showing how components are stored in memory" style="display: block; width: 100%; height: auto;">
+  <img src="/assets/images/ecs-table-diagram.svg" alt="Diagram showing how components are stored in memory" style="display: block; width: 100%; height: auto;">
 </div>
 
 ## My Implementation
@@ -192,7 +191,7 @@ Inserting is straightforward: append the entity to `dense_`, record its position
 Calling `std::vector::erase()` would shift every later component, turning a single removal into a linear operation. Instead, I use **swap-and-pop**: move the last entry into the hole, then remove the last slot.
 
 <div style="width: 70%; margin: 1rem auto;">
-  <img src="../assets/images/swap-and-pop.png" alt="Diagram showing how component pool swap and pop" style="display: block; width: 100%; height: auto;">
+  <img src="/assets/images/swap-and-pop.png" alt="Diagram showing how component pool swap and pop" style="display: block; width: 100%; height: auto;">
 </div>
 
 Then `SparseSet::erase()` performs the matching move on the entity array and repairs the sparse mapping. The tradeoff is that component order isn't stable, and neither are pointers to components: a removal can move another entity's data, while an insertion can reallocate the vector. I keep entity handles around and look their components up again when needed.
@@ -331,7 +330,7 @@ There's still room to improve the library. Besides deferred structural changes, 
 I packaged the library as a plugin to test and benchmark it in Unreal Engine 5. The `ECSRuntime` module keeps Unreal-specific code separate from the ECS core.
 
 <div style="width: 100%; margin: 1rem auto;">
-  <img src="../assets/images/uplugin-architecture.svg" alt="The game project depends on ECSRuntime, which depends on the ECS core." style="display: block; width: 100%; height: auto;">
+  <img src="/assets/images/uplugin-architecture.svg" alt="The game project depends on ECSRuntime, which depends on the ECS core." style="display: block; width: 100%; height: auto;">
 </div>
 
 Dependencies flow from left to right. The core knows nothing about actors, worlds, rendering, or garbage collection, so it could also work in other versions of Unreal or in another engine.
@@ -373,5 +372,3 @@ ECS
 ├── tests/
 └── CMakeLists.txt
 ```
-  
-

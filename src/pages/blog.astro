@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { postUrl } from '../site';
+const posts = (await getCollection('blog')).sort((a,b) => +b.data.date - +a.data.date);
+---
+<Layout title="Blog">
+  <h1>Blog</h1>
+  {posts.map(post => (
+    <a class="post" href={postUrl(post)}>
+      <time>{post.data.date.toISOString().slice(0,10)}</time>
+      <h2>{post.data.title} →</h2>
+      {post.data.categories.join(' / ')}
+    </a>
+  ))}
+</Layout>
