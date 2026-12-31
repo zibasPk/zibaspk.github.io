@@ -349,8 +349,29 @@ MyGame/
 │       ├── ECS.uplugin
 │       └── Source/
 └── MyGame.uproject
+``` 
+### engine agnostic config
+haofhj
+
+
+### The implementation
+To be easy to use as an ureal integration i have to structure my repo like this:
+```text
+ECS
+├── ECS.uplugin
+├── Source/
+│   ├── ECS/
+│   │   ├── ECS.Build.cs
+│   │   ├── Public/ecs/
+│   │   └── Private/
+│   └── ECSRuntime/
+│       ├── ECSRuntime.Build.cs
+│       ├── Public/
+│       └── Private/
+│           └── ECSRuntimeModule.cpp
+├── examples/
+├── tests/
+└── CMakeLists.txt
 ```
-
-
-
+  
 
